@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#09111f">
+  <meta name="description" content="MOKA RUN - لعبة جري عربية مجانية تعمل على الهاتف والكمبيوتر.">
+  <title>MOKA RUN | لعبة الجري</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="MOKA RUN"><span class="brand-mark">M</span><span>MOKA <b>RUN</b></span></a>
+      <div class="top-stats">
+        <span>⭐ <b id="bestTop">0</b></span>
+        <button class="sound-btn" id="soundBtn" aria-label="تشغيل أو كتم الصوت">🔊</button>
+      </div>
+    </header>
+
+    <section class="game-shell" aria-label="منطقة اللعبة">
+      <canvas id="gameCanvas" width="900" height="600" aria-label="لعبة MOKA RUN"></canvas>
+      <div class="hud hidden" id="hud">
+        <div class="hud-item">النقاط <b id="scoreValue">0</b></div>
+        <div class="hud-item">⭐ <b id="starsValue">0</b></div>
+        <div class="hud-item lives" id="livesValue" aria-label="الأرواح">❤️❤️❤️</div>
+        <div class="hud-item level" id="levelValue">المستوى 1</div>
+      </div>
+
+      <section class="screen active" id="homeScreen">
+        <div class="screen-card">
+          <div class="eyebrow">لعبة جري عربية</div>
+          <h1>MOKA <span>RUN</span></h1>
+          <p class="lead">اركض إلى أبعد مسافة، اجمع النجوم، وتفادَ الحواجز!</p>
+          <div class="best-card">🏆 أعلى نتيجة <strong id="bestHome">0</strong></div>
+          <label class="difficulty-label" for="difficultySelect">مستوى الصعوبة</label>
+          <select id="difficultySelect">
+            <option value="easy">سهل</option>
+            <option value="normal" selected>متوسط</option>
+            <option value="hard">صعب</option>
+          </select>
+          <button class="primary-btn" id="startBtn">ابدأ اللعب <span>←</span></button>
+          <button class="secondary-btn" id="howBtn">كيف تلعب؟</button>
+          <p class="tiny-note">تعمل دون إنترنت • لا تحتاج إلى تثبيت</p>
+        </div>
+      </section>
+
+      <section class="screen" id="howScreen">
+        <div class="screen-card compact-card">
+          <div class="eyebrow">دليل اللاعب</div>
+          <h2>كيف تلعب؟</h2>
+          <ul class="instructions">
+            <li><span>👆</span><div><b>الهاتف</b><small>المس الشاشة للقفز فوق الحواجز.</small></div></li>
+            <li><span>⌨️</span><div><b>الكمبيوتر</b><small>اضغط Space أو ↑ أو انقر بزر الفأرة.</small></div></li>
+            <li><span>⭐</span><div><b>اجمع النجوم</b><small>كل نجمة تمنحك نقاطاً إضافية.</small></div></li>
+            <li><span>❤️</span><div><b>ثلاثة أرواح</b><small>كل اصطدام يخصم روحاً واحدة.</small></div></li>
+          </ul>
+          <button class="primary-btn" id="backHomeBtn">العودة للقائمة</button>
+        </div>
+      </section>
+
+      <section class="screen" id="pauseScreen">
+        <div class="screen-card compact-card">
+          <div class="eyebrow">توقف مؤقت</div><h2>اللعبة متوقفة</h2>
+          <button class="primary-btn" id="resumeBtn">متابعة اللعب</button>
+          <button class="secondary-btn" id="quitBtn">القائمة الرئيسية</button>
+        </div>
+      </section>
+
+      <section class="screen" id="endScreen">
+        <div class="screen-card compact-card">
+          <div class="eyebrow">انتهت الجولة</div><h2>أحسنت المحاولة!</h2>
+          <div class="result-grid">
+            <div><small>نتيجتك</small><strong id="finalScore">0</strong></div>
+            <div><small>النجوم</small><strong id="finalStars">0</strong></div>
+            <div><small>أفضل نتيجة</small><strong id="finalBest">0</strong></div>
+          </div>
+          <button class="primary-btn" id="retryBtn">العب مرة أخرى</button>
+          <button class="secondary-btn" id="endHomeBtn">القائمة الرئيسية</button>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <span>صنع بحب من أجل اللاعبين 🎮</span>
+      <button id="pauseBtn" class="pause-btn hidden">Ⅱ إيقاف مؤقت</button>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
